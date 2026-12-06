@@ -4,9 +4,10 @@
 
 1. Extract this ZIP and put the **contents** of `ESTK-Website` at the root of your GitHub repository, not inside another folder. Include the hidden `.github` folder. The repository root must contain `index.html`, `photos`, `documents`, `update-gallery.py`, and `.github`.
 2. Use `main` or `master` as the publishing branch. For another branch, change `branches` in `.github/workflows/deploy.yml`.
+
 3. In the repository, go to **Settings → Pages → Build and deployment → Source** and choose **GitHub Actions**.
-4. Commit/push the files. If the initial run happened before Pages was enabled, go to **Actions → Build and deploy website → Run workflow**.
-5. Wait for the workflow to finish. Your website URL is shown under Settings → Pages and in the deployment.
+5. Commit/push the files. If the initial run happened before Pages was enabled, go to **Actions → Build and deploy website → Run workflow**.
+6. Wait for the workflow to finish. Your website URL is shown under Settings → Pages and in the deployment.
 
 GitHub Actions must be enabled for the repository. Availability of Pages for private repositories depends on your GitHub plan. No GitHub connection or deployment has been made by this package.
 
