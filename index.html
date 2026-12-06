@@ -181,6 +181,12 @@ footer::before{content:"";position:absolute;left:0;right:0;top:-8px;height:8px;b
 .photo-close{position:absolute;right:22px;top:20px;width:40px;height:40px;border:1px solid #59626b;background:var(--ink);color:var(--accent);font-size:28px;line-height:1;cursor:pointer}
 @media(prefers-reduced-motion:reduce){.car-track,.car-slide .photo-open img{transition:none}}
 
+
+.email-note{font-size:.87rem;line-height:1.6;color:var(--muted)}
+.email-fallback{padding:16px;border:1px solid var(--line);border-left:4px solid var(--accent);background:var(--bg)}
+.email-fallback[hidden]{display:none}
+.email-preview{font-size:.85rem;min-height:180px}
+.copy-status{font-size:.85rem}
 </style>
 </head>
 <body>
@@ -325,7 +331,14 @@ footer::before{content:"";position:absolute;left:0;right:0;top:-8px;height:8px;b
         <label><span data-i18n="f_msg"></span><textarea name="message"></textarea></label>
         <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
         <label class="check"><input type="checkbox" name="consent" required><span data-i18n="f_consent"></span></label>
-        <div class="msg" id="recMsg"></div>
+        <p class="email-note" data-i18n="email_note"></p>
+        <div class="msg" id="recMsg" role="status" aria-live="polite"></div>
+        <div class="email-fallback" id="recFallback" hidden>
+          <p><span data-i18n="email_to"></span>: <a class="email-recipient"></a></p>
+          <label><span data-i18n="email_details"></span><textarea class="email-preview" rows="10" readonly></textarea></label>
+          <button class="btn email-copy" type="button" data-i18n="copy_details"></button>
+          <p class="copy-status" role="status" aria-live="polite"></p>
+        </div>
         <button class="btn primary" type="submit" data-i18n="f_send"></button>
       </form>
     </div>
@@ -361,7 +374,14 @@ footer::before{content:"";position:absolute;left:0;right:0;top:-8px;height:8px;b
         <label><span data-i18n="f_msg2"></span><textarea name="message" required></textarea></label>
         <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
         <label class="check"><input type="checkbox" name="consent" required><span data-i18n="f_consent"></span></label>
-        <div class="msg" id="conMsg"></div>
+        <p class="email-note" data-i18n="email_note"></p>
+        <div class="msg" id="conMsg" role="status" aria-live="polite"></div>
+        <div class="email-fallback" id="conFallback" hidden>
+          <p><span data-i18n="email_to"></span>: <a class="email-recipient"></a></p>
+          <label><span data-i18n="email_details"></span><textarea class="email-preview" rows="10" readonly></textarea></label>
+          <button class="btn email-copy" type="button" data-i18n="copy_details"></button>
+          <p class="copy-status" role="status" aria-live="polite"></p>
+        </div>
         <button class="btn primary" type="submit" data-i18n="f_send"></button>
       </form>
     </div>
@@ -408,7 +428,7 @@ footer::before{content:"";position:absolute;left:0;right:0;top:-8px;height:8px;b
 <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
 /* ============ CONFIG – easy to edit ============ */
 const CONFIG = {
-  email: "info@estk-technik.de",
+  email: "alexandratothovaworkspace@gmail.com",
   // Sections on/off: set to false to hide a section (its menu link and hero button hide too)
   sections: { about:true, services:true, references:true, certs:true, careers:true, contact:true },
   // Fill in when profiles exist; empty = hidden
@@ -452,7 +472,7 @@ car_title:"Karriere bei ESTK",car_lead:"Wir suchen qualifizierte Elektriker und 
 rec_title:"Bewerbungsformular",
 f_name:"Name",f_phone:"Telefon",f_email:"E-Mail",f_position:"Position",f_exp:"Berufserfahrung (Jahre)",f_lang:"Deutschkenntnisse",f_msg:"Nachricht / Kurzprofil",
 pos1:"Elektromonteur",pos2:"Vorarbeiter / Bauleiter",pos3:"KNX-Techniker",pos4:"Sonstiges",
-f_consent:"Ich stimme der Verarbeitung meiner personenbezogenen Daten zu (siehe Datenschutz).",f_send:"Absenden",
+f_consent:"Ich stimme der Verarbeitung meiner personenbezogenen Daten zu (siehe Datenschutz).",f_send:"Weiter per E-Mail",
 f_company:"Firma",f_msg2:"Ihre Anfrage",
 con_title:"Sprechen wir über Ihr Projekt",con_lead:"Senden Sie uns Ihre Anfrage – wir melden uns zeitnah.",
 c_person:"Ansprechpartner",c_addr:"Sitz",c_social:"Social Media",cf_title:"Projektanfrage",
@@ -463,7 +483,13 @@ pr_1:"Verantwortlicher: ESTK Technik s.r.o., Školská 618/6, 941 11 Palárikovo
 pr_2:"Wir verarbeiten die in den Formularen angegebenen Daten ausschließlich zur Bearbeitung Ihrer Anfrage bzw. Bewerbung (Art. 6 Abs. 1 lit. a/b DSGVO).",
 pr_3:"Sie haben das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung, Widerspruch und Datenübertragbarkeit sowie ein Beschwerderecht bei der Aufsichtsbehörde.",
 pr_4:"Hinweis: Dieser Text ist ein Entwurf und muss vor Veröffentlichung rechtlich geprüft und ergänzt werden (z. B. Analytics, Hosting, Speicherdauer).",
-ok:"Vielen Dank! Ihr E-Mail-Programm wurde geöffnet – bitte senden Sie die Nachricht ab.",
+ok:"Die Anfrage wurde noch nicht gesendet. Falls sich Ihr E-Mail-Programm geöffnet hat, senden Sie die Nachricht dort ab. Andernfalls kopieren Sie den Text unten und senden ihn an die angegebene Adresse.",
+email_note:"Dieses Formular speichert oder versendet keine Antworten automatisch. Es öffnet einen E-Mail-Entwurf, den Sie selbst senden müssen. Ihre Angaben bleiben hier erhalten.",
+copy_details:"Text kopieren",
+copied:"Text kopiert. Fügen Sie ihn in Ihre E-Mail ein und senden Sie diese ab.",
+copy_manual:"Bitte markieren und kopieren Sie den Text unten manuell.",
+email_to:"Senden an",
+email_details:"E-Mail-Text",
 err:"Bitte füllen Sie alle Pflichtfelder aus und stimmen Sie dem Datenschutz zu."
 },
 sk:{
@@ -493,7 +519,7 @@ car_title:"Kariéra v ESTK",car_lead:"Hľadáme kvalifikovaných elektrikárov a
 rec_title:"Náborový formulár",
 f_name:"Meno",f_phone:"Telefón",f_email:"E-mail",f_position:"Pozícia",f_exp:"Prax (roky)",f_lang:"Znalosť nemčiny",f_msg:"Správa / stručný profil",
 pos1:"Elektromontér",pos2:"Predák / stavbyvedúci",pos3:"KNX technik",pos4:"Iné",
-f_consent:"Súhlasím so spracovaním osobných údajov (pozri Ochrana osobných údajov).",f_send:"Odoslať",
+f_consent:"Súhlasím so spracovaním osobných údajov (pozri Ochrana osobných údajov).",f_send:"Pokračovať e-mailom",
 f_company:"Firma",f_msg2:"Váš dopyt",
 con_title:"Poďme sa porozprávať o vašom projekte",con_lead:"Pošlite nám dopyt – ozveme sa vám čo najskôr.",
 c_person:"Kontaktná osoba",c_addr:"Sídlo",c_social:"Sociálne siete",cf_title:"Dopyt na projekt",
@@ -504,7 +530,13 @@ pr_1:"Prevádzkovateľ: ESTK Technik s.r.o., Školská 618/6, 941 11 Palárikovo
 pr_2:"Údaje z formulárov spracúvame výlučne na vybavenie vášho dopytu alebo uchádzania sa o prácu (čl. 6 ods. 1 písm. a/b GDPR).",
 pr_3:"Máte právo na prístup, opravu, vymazanie, obmedzenie spracúvania, namietanie a prenosnosť údajov, ako aj právo podať sťažnosť dozornému orgánu.",
 pr_4:"Poznámka: Tento text je návrh a pred zverejnením ho treba právne skontrolovať a doplniť (napr. analytika, hosting, doba uchovávania).",
-ok:"Ďakujeme! Otvoril sa váš e-mailový program – správu prosím odošlite.",
+ok:"Správa ešte nebola odoslaná. Ak sa otvorila vaša e-mailová aplikácia, odošlite správu v nej. Inak skopírujte text nižšie a pošlite ho na uvedenú adresu.",
+email_note:"Tento formulár automaticky neukladá ani neodosiela odpovede. Otvorí návrh e-mailu, ktorý musíte sami odoslať. Vyplnené údaje zostanú na stránke.",
+copy_details:"Kopírovať text",
+copied:"Text bol skopírovaný. Vložte ho do e-mailu a odošlite ho.",
+copy_manual:"Označte a skopírujte text nižšie ručne.",
+email_to:"Odoslať na",
+email_details:"Text e-mailu",
 err:"Vyplňte prosím všetky povinné polia a potvrďte súhlas so spracovaním údajov."
 },
 en:{
@@ -534,7 +566,7 @@ car_title:"Careers at ESTK",car_lead:"We are looking for qualified electricians 
 rec_title:"Application form",
 f_name:"Name",f_phone:"Phone",f_email:"Email",f_position:"Position",f_exp:"Experience (years)",f_lang:"German level",f_msg:"Message / short profile",
 pos1:"Electrician",pos2:"Foreman / site manager",pos3:"KNX technician",pos4:"Other",
-f_consent:"I consent to the processing of my personal data (see Privacy Policy).",f_send:"Send",
+f_consent:"I consent to the processing of my personal data (see Privacy Policy).",f_send:"Continue in email",
 f_company:"Company",f_msg2:"Your enquiry",
 con_title:"Let's talk about your project",con_lead:"Send us your enquiry – we'll get back to you promptly.",
 c_person:"Contact person",c_addr:"Registered office",c_social:"Social media",cf_title:"Project enquiry",
@@ -545,7 +577,13 @@ pr_1:"Controller: ESTK Technik s.r.o., Školská 618/6, 941 11 Palárikovo, Slov
 pr_2:"We process the data you enter in the forms solely to handle your enquiry or application (Art. 6(1)(a)/(b) GDPR).",
 pr_3:"You have the right of access, rectification, erasure, restriction, objection and data portability, and the right to lodge a complaint with a supervisory authority.",
 pr_4:"Note: This text is a draft and must be legally reviewed and completed before publication (e.g. analytics, hosting, retention periods).",
-ok:"Thank you! Your email client has opened – please send the message.",
+ok:"Your message has not been sent yet. If your email app opened, send the message there. Otherwise, copy the text below and email it to the address shown.",
+email_note:"This form does not automatically save or send responses. It opens an email draft that you must send yourself. Your answers will remain on this page.",
+copy_details:"Copy text",
+copied:"Text copied. Paste it into your email and send it.",
+copy_manual:"Please select and copy the text below manually.",
+email_to:"Send to",
+email_details:"Email text",
 err:"Please fill in all required fields and accept the privacy policy."
 }};
 
@@ -670,25 +708,46 @@ function renderSocial(){
   });
 }
 
-/* forms: honeypot + min-time check + mailto fallback (no backend needed) */
-function handleForm(form,msgEl,subject){
-  const opened=Date.now();
+/* Static-site forms: email drafts only; no automatic delivery or storage. */
+function handleForm(form,msgEl,kind){
+  const fallback=$(".email-fallback",form),preview=$(".email-preview",form),recipient=$(".email-recipient",form);
+  const copyStatus=$(".copy-status",form);
+  recipient.textContent=CONFIG.email;recipient.href="mailto:"+CONFIG.email;
+  $(".email-copy",form).addEventListener("click",async()=>{
+    try{
+      if(!navigator.clipboard)throw new Error("Clipboard unavailable");
+      await navigator.clipboard.writeText(preview.value);
+      copyStatus.textContent=T[lang].copied;
+    }catch(e){preview.focus();preview.select();copyStatus.textContent=T[lang].copy_manual}
+  });
   form.addEventListener("submit",e=>{
     e.preventDefault();
+    if(!form.checkValidity()){
+      msgEl.className="msg err";msgEl.textContent=T[lang].err;form.reportValidity();return;
+    }
     const fd=new FormData(form);
-    const bad=[...form.querySelectorAll("[required]")].some(f=>f.type==="checkbox"?!f.checked:!f.value.trim());
-    const emailOk=/^\S+@\S+\.\S+$/.test(fd.get("email")||"");
-    if(bad||!emailOk){msgEl.className="msg err";msgEl.textContent=T[lang].err;return}
-    if(fd.get("website")||Date.now()-opened<3000){return} // bot
-    const lines=[];
-    fd.forEach((v,k)=>{if(!["website","consent"].includes(k)&&v) lines.push(`${k}: ${v}`)});
-    location.href=`mailto:${CONFIG.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join("\n"))}`;
-    msgEl.className="msg ok";msgEl.textContent=T[lang].ok;
-    form.reset();
+    if(fd.get("website"))return;
+    const subjects={
+      recruitment:{de:"Bewerbung – ESTK Website",sk:"Žiadosť o prácu – ESTK web",en:"Job application – ESTK website"},
+      contact:{de:"Projektanfrage – ESTK Website",sk:"Dopyt na projekt – ESTK web",en:"Project enquiry – ESTK website"}
+    };
+    const labels={name:"f_name",phone:"f_phone",email:"f_email",company:"f_company",position:"f_position",exp:"f_exp",german:"f_lang",message:kind==="recruitment"?"f_msg":"f_msg2",consent:"f_consent"};
+    const subject=subjects[kind][lang],lines=[];
+    fd.forEach((v,k)=>{
+      if(k==="website"||!String(v).trim())return;
+      lines.push((T[lang][labels[k]]||k)+": "+(k==="consent"?({de:"Ja",sk:"Áno",en:"Yes"})[lang]:v));
+    });
+    const body=lines.join("\n\n");
+    preview.value=subject+"\n\n"+body;
+    copyStatus.textContent="";fallback.hidden=false;
+    msgEl.className="msg";msgEl.textContent=T[lang].ok;
+    // Browsers cannot confirm whether an external email app opens or delivers mail.
+    location.href="mailto:"+CONFIG.email+"?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(body);
+    // Intentionally do not reset: answers remain available for manual copying.
   });
 }
-handleForm($("#recForm"),$("#recMsg"),"Bewerbung / Application – ESTK Website");
-handleForm($("#conForm"),$("#conMsg"),"Projektanfrage – ESTK Website");
+handleForm($("#recForm"),$("#recMsg"),"recruitment");
+handleForm($("#conForm"),$("#conMsg"),"contact");
 
 /* UI wiring */
 $$("#lang button").forEach(b=>b.addEventListener("click",()=>setLang(b.dataset.lang)));
